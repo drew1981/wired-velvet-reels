@@ -10,4 +10,5 @@ pubblicazione programmata su Instagram.
 - `tools/gen.py OUT.mp4 --dur 60 --scene N --alt` apre la web app Ambient ASCII (index.html dell'artifact,
   cartella in `APP_DIR`), sceglie la scena, registra il reel e lo scarica. L'audio va poi convertito in AAC:
   `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
-- `tools/rotation.json` tiene la rotazione delle 10 scene (`next` = posizione in `order`).
+- `tools/rotation.json` tiene la rotazione delle 17 scene (`next` = posizione in `order`). Le scene 11–17
+  (Lago, Cassetta, Aurora, Faro, Treno, Fondale, Falò) sono arrivate con la versione 1.2 della web app.
