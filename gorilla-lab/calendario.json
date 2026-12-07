@@ -1,0 +1,133 @@
+{
+  "account": "@gorillalabroma",
+  "timezone": "Europe/Rome",
+  "status": "in attesa di ok di Andrea: nulla è programmato",
+  "posts": [
+    {
+      "date": "2026-12-09",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-09_sensore.mp4",
+      "title": "Ti serve un sensore?",
+      "caption": "Ti serve un sensore?\nTemperatura, umidità, presenza, distanza, qualità dell'aria, vibrazioni: scegliamo il sensore giusto, scriviamo il firmware e lo chiudiamo in una scocca stampata su misura.\nTi consegniamo un oggetto che si accende, non un kit da montare.\nScrivici in DM cosa deve misurare e dove andrà.",
+      "hashtags": "#sensori #esp32 #prototipazione #stampa3d #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-11",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-11_compagno-scrivania.mp4",
+      "title": "Vuoi un collega che ti saluti ogni mattina?",
+      "caption": "Vuoi un collega che ti saluti ogni mattina?\nÈ un compagno da scrivania: un ESP32, uno schermo a colori con una faccina e una scocca stampata su misura, nel colore che vuoi.\nTi saluta, ti fa l'occhiolino, ti mostra l'ora, il meteo o le notifiche.\nÈ anche un regalo di Natale (e aziendale) che nessuno ha già.\nScrivici in DM e lo progettiamo con te.",
+      "hashtags": "#esp32 #desksetup #regaloaziendale #stampa3d #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-12_natale-regalo.mp4",
+      "title": "Quest'anno regala un amico da scrivania.",
+      "caption": "Quest'anno regala un amico da scrivania.\nTi saluta ogni mattina, ti fa l'occhiolino e ti mostra l'ora, il meteo o un messaggio scritto da te.\nScegli il colore della scocca e la faccina: dentro c'è un ESP32-C6 con display a colori integrato, la scocca la stampiamo noi a Roma.\nPer riceverlo prima di Natale scrivici in DM: ne facciamo pochi, uno per uno.",
+      "hashtags": "#regalodinatale #natale2026 #esp32 #stampa3d #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-14",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-14_stampa-file.mp4",
+      "title": "Hai un file e nessuna stampante?",
+      "caption": "Hai un file e nessuna stampante?\nMandaci il tuo STL: lo stampiamo a Roma in PLA, PETG, ABS, ASA o TPU, e scegliamo con te il materiale giusto per l'uso.\nPezzi di ricambio, supporti, scocche, prototipi, anche in piccole serie.\nScrivici in DM o dal link in bio.",
+      "hashtags": "#stampa3d #stampa3droma #maker #ricambi #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-16",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-16_natale-ultimo-giorno.mp4",
+      "title": "Ultimo giorno per averlo a Natale",
+      "caption": "Ultimo giorno per averlo sotto l'albero.\nIl compagno da scrivania di Gorilla LAB: scocca nel colore che vuoi, faccina personalizzata, ti saluta ogni mattina.\nOrdina in DM entro stasera: lo ritiri a Roma o te lo spediamo entro il 23 dicembre.\nDopo oggi lo prepariamo con calma per gennaio.",
+      "hashtags": "#regalodinatale #ultimominuto #esp32 #desksetup #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-17",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-17_gps.mp4",
+      "title": "Devi sapere sempre dove si trova?",
+      "caption": "Devi sapere sempre dove si trova?\nUn mezzo, un'attrezzatura, una cassa che viaggia: con un ESP32 e un modulo GPS registriamo la posizione e te la mandiamo dove ti serve.\nLa scocca è pensata per l'uso vero: urti, pioggia, vibrazioni.\nScrivici in DM cosa vuoi seguire e ogni quanto.",
+      "hashtags": "#gps #esp32 #tracker #iot #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-18",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-18_domotica.mp4",
+      "title": "Vuoi accendere casa dal telefono?",
+      "caption": "Vuoi accendere casa dal telefono?\nLuci, tapparelle, irrigazione: con un ESP32 e qualche relè le comandi dal telefono o da un pannello a parete, in una scocca su misura che sta bene dove la metti.\nNoi progettiamo elettronica, firmware e scocca; il collegamento all'impianto lo fa il tuo elettricista.\nScrivici in DM cosa vuoi comandare.",
+      "hashtags": "#domotica #esp32 #smarthome #casaintelligente #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-21",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-21_braccio-robotico.mp4",
+      "title": "Ti serve una mano in più?",
+      "caption": "Ti serve una mano in più?\nUn mini braccio robotico a 4 assi, con utensili che si cambiano in un attimo: pinza, ventosa, penna, telecamera.\nPer demo, banchi di prova, laboratori e didattica, progettato sulla misura del tuo banco.\nScrivici in DM cosa deve prendere, spostare o disegnare.",
+      "hashtags": "#robotica #bracciorobotico #arduino #stampa3d #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-23_ricambi.mp4",
+      "title": "Ti serve un pezzo che non trovi più?",
+      "caption": "Ti serve un pezzo che non si trova più?\nUn ingranaggio, una manopola, una clip, un supporto fuori produzione: mandaci una foto con le misure, oppure il pezzo rotto. Lo ridisegniamo in CAD e lo stampiamo in PETG, ASA o TPU.\nTi restano anche i file, per ristamparlo quando serve.\nScrivici in DM.",
+      "hashtags": "#stampa3d #ricambi #cad #riparare #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-28",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-28_contapersone.mp4",
+      "title": "Vuoi sapere quante persone entrano?",
+      "caption": "Vuoi sapere quante persone entrano?\nNegozio, sala, mostra o laboratorio: un sensore a ultrasuoni e un ESP32 contano gli ingressi e mandano i dati sul telefono o in un foglio di calcolo.\nLa scocca è stampata su misura per stare sopra la porta senza dare nell'occhio.\nScrivici in DM dove va montato.",
+      "hashtags": "#iot #esp32 #sensori #negozi #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2026-12-30_pannello-controllo.mp4",
+      "title": "Ti serve un pannello di controllo?",
+      "caption": "Ti serve un pannello di controllo?\nPer una macchina, un banco di prova o un esperimento: schermo, pulsanti e manopola dove servono, elettronica e firmware scritti per il tuo uso, scocca stampata su misura.\nNiente pannelli generici da adattare.\nScrivici in DM cosa deve comandare.",
+      "hashtags": "#elettronica #esp32 #prototipazione #laboratorio #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2027-01-01",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2027-01-01_riepilogo-2027.mp4",
+      "title": "Cosa accendiamo per te nel 2027?",
+      "caption": "Cosa accendiamo per te nel 2027?\nIn questo primo mese ti abbiamo mostrato sensori, localizzatori GPS, domotica, un braccio robotico, pannelli di controllo e compagni da scrivania.\nNascono tutti allo stesso modo: scocca, elettronica e firmware progettati insieme, a Roma.\nScrivici in DM la tua idea per il nuovo anno.",
+      "hashtags": "#prototipazione #esp32 #stampa3d #maker #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2027-01-04",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2027-01-04_idea.mp4",
+      "title": "Hai un'idea che deve accendersi?",
+      "caption": "Hai un'idea che deve accendersi?\nPer una startup, un bando, una tesi o solo per te: partiamo da due righe di descrizione e arriviamo a un oggetto che funziona, con scocca stampata, elettronica e firmware progettati insieme.\nAlla fine ti consegniamo il prototipo e tutti i file.\nRaccontaci l'idea in DM.",
+      "hashtags": "#startup #prototipo #hardware #stampa3d #roma",
+      "scheduled": false
+    },
+    {
+      "date": "2027-01-06",
+      "time": "18:30",
+      "file": "reels/gorilla-lab_2027-01-06_scocca-scheda.mp4",
+      "title": "La tua scheda ha bisogno di una casa?",
+      "caption": "La tua scheda ha bisogno di una casa?\nRaspberry Pi, Arduino, ESP32 o una scheda tua: progettiamo la scocca intorno alle prese, ai fori di fissaggio e al calore, e la stampiamo in PETG o ASA.\nCosì il progetto esce dal banco e va nel mondo.\nScrivici in DM che scheda usi.",
+      "hashtags": "#raspberrypi #arduino #esp32 #stampa3d #roma",
+      "scheduled": false
+    }
+  ]
+}

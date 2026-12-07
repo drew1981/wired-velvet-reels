@@ -12,3 +12,8 @@ pubblicazione programmata su Instagram.
   `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
 - `tools/rotation.json` tiene la rotazione delle 17 scene (`next` = posizione in `order`). Le scene 11–17
   (Lago, Cassetta, Aurora, Faro, Treno, Fondale, Falò) sono arrivate con la versione 1.2 della web app.
+
+## Gorilla LAB
+
+La cartella `gorilla-lab/` contiene i Reel di @gorillalabroma con lo stesso flusso (GitHub raw + Buffer).
+Vedi `gorilla-lab/README.md` e `gorilla-lab/calendario.json`.
