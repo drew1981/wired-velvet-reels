@@ -1,0 +1,44 @@
+# Caricare e programmare un video su YouTube Studio (Claude in Chrome)
+
+Il Chrome di Andrea è già collegato al canale Wired // Velvet (ID UCHVkkgyhmiVdSd74mjgGa7w).
+Il caricamento diretto di file grandi con lo strumento file_upload non è possibile (limite 3,8 MB),
+quindi il video passa da un ramo temporaneo del repo pubblico e la pagina di Studio lo scarica da sola.
+
+## 1. Ramo temporaneo con le parti del video
+```bash
+rm -rf /home/claude/upload-wt && mkdir -p /home/claude/upload-wt && cd /home/claude/upload-wt
+git init -q -b upload-AAAA-MM-GG && git remote add origin https://github.com/drew1981/wired-velvet-reels
+mkdir dsNN && split -b 40M -d -a 2 /home/claude/ascii/out/SLUG.mp4 dsNN/v.mp4.p   # per ogni video
+git add -A && git -c user.name="drew1981" -c user.email="drew1981@users.noreply.github.com" commit -q -m "Caricamento temporaneo per YouTube (da cancellare)"
+git push -q origin upload-AAAA-MM-GG && git rev-parse HEAD   # SHA da usare negli URL raw
+```
+Dopo aver programmato tutti i video: `git push origin --delete upload-AAAA-MM-GG`.
+
+## 2. Studio: apri il caricamento e passa il file
+Apri `https://studio.youtube.com/channel/UCHVkkgyhmiVdSd74mjgGa7w/videos/upload?d=ud`, poi con javascript_tool:
+```js
+window.__wv={state:'fetching',got:0};
+window.__wvUpload=async(base,n,name)=>{try{const parts=[];for(let i=0;i<n;i++){const r=await fetch(base+String(i).padStart(2,'0'));if(!r.ok)throw new Error('part '+i+' '+r.status);const b=await r.blob();parts.push(b);window.__wv.got+=b.size}
+const file=new File(parts,name,{type:'video/mp4'});const h=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());window.__wv.sha=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');window.__wv.size=file.size;
+const input=document.querySelector('input[name=Filedata]');const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));window.__wv.state='sent'}catch(e){window.__wv.state='error';window.__wv.err=String(e)}};
+window.__wvUpload('https://raw.githubusercontent.com/drew1981/wired-velvet-reels/SHA/dsNN/v.mp4.p', NUMERO_PARTI, 'drift-session-NN-slug.mp4'); 'started'
+```
+Controlla `JSON.stringify(window.__wv)` finché `state` è `sent` e confronta `sha` con `sha256sum` del file.
+
+## 3. Dettagli
+- Titolo e descrizione (dal file SLUG.meta.json) con javascript_tool, poi verifica con innerText:
+```js
+const set=(el,t)=>{el.focus();document.execCommand('selectAll',false,null);document.execCommand('insertText',false,t);el.dispatchEvent(new Event('input',{bubbles:true}))};
+const tb=[...document.querySelectorAll('ytcp-uploads-dialog #textbox')];set(tb[0],TITOLO);set(tb[1],DESCRIZIONE);tb.map(e=>e.innerText)
+```
+- Miniatura: con `find` cerca il file-input nascosto della sezione Miniatura e usa file_upload con SLUG-thumbnail.jpg.
+- "No, non è destinato ai bambini". Poi "Mostra impostazioni avanzate": "No" alla promozione a pagamento, "No, non è stata utilizzata l'AI", tag: "Elimina tutto" e poi scrivi i tag separati da virgola. Lingua del video Inglese e categoria Musica sono già i predefiniti del canale.
+
+## 4. Elementi video: sottotitoli con gli accordi
+"Avanti", poi Sottotitoli "Aggiungi" → "Carica file". Non premere "Continua" (aprirebbe la finestra di Windows):
+cerca il file-input nascosto dei sottotitoli e usa file_upload con SLUG.en.srt. Quando compaiono gli accordi premi "Fine".
+
+## 5. Visibilità: programma
+"Avanti" fino a Visibilità. Espandi "Programmazione", apri il calendario e scegli il giorno,
+apri il campo orario e scegli l'opzione "15:00", fuso "(GMT+0100) Ora locale". Premi "Programma"
+e controlla la conferma "Video programmato … alle ore 15:00".
