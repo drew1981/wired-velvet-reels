@@ -12,7 +12,7 @@ if not fd.exists():
     subprocess.run('npm pack @fontsource/josefin-sans --silent >/dev/null && tar xzf *.tgz',shell=True,cwd='/tmp/fontpkg-josefin',check=True)
 tmp=pathlib.Path(tempfile.mkdtemp())
 shutil.copy(frame,tmp/'frame.png')
-html=(here/'thumb.html').read_text().replace('FONTDIR',str(fd)).replace('>Night Ridge<',f'>{title}<').replace('>20 min · C major · chords in CC<',f'>{sub}<')
+html=(here/'thumb.html').read_text().replace('FONTDIR',str(fd)).replace('>Night Ridge<',f'>{title}<').replace('>SUBTITLE<',f'>{sub}<')
 (tmp/'t.html').write_text(html)
 async def main():
     async with async_playwright() as p:
