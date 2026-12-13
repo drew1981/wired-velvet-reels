@@ -1,0 +1,159 @@
+{
+  "note": "Rotazione YouTube 16:9. Ogni settimana: 3 corti da 5 min (mar, ven, sab) e 1 lungo da 15 min (dom), alle 15:00 Europe/Rome. Scene adattate al 16:9: 7 Montagne, 10 Lago, 12 Aurora. Palette: 0 Naturale, 1 Fosforo, 2 Ambra, 3 Ghiaccio, 4 Velluto, 5 Bianco.",
+  "next_session": 6,
+  "short": [
+    {
+      "scene": 10,
+      "variant": 0,
+      "palette": 0,
+      "title": "Lake Rain",
+      "line": "Rain on a dark lake and one lit window on the shore, drawn in ASCII.",
+      "tags": "rain ambient,lake ambient,night ambient"
+    },
+    {
+      "scene": 12,
+      "variant": 0,
+      "palette": 0,
+      "title": "Northern Curtain",
+      "line": "Green curtains of light swaying over a snowy forest, drawn in ASCII.",
+      "tags": "northern lights ambient,aurora ambient,winter ambient"
+    },
+    {
+      "scene": 7,
+      "variant": 2,
+      "palette": 3,
+      "title": "Still Water",
+      "line": "Mountains mirrored in still water, drawn in ice-blue ASCII.",
+      "tags": "lake ambient,mountain ambient,calm ambient"
+    },
+    {
+      "scene": 10,
+      "variant": 1,
+      "palette": 0,
+      "title": "Storm Shore",
+      "line": "Heavy rain and wind over the lake; lightning opens the clouds at every chord change. Drawn in ASCII.",
+      "tags": "storm ambient,rain ambient,thunder ambient"
+    },
+    {
+      "scene": 12,
+      "variant": 1,
+      "palette": 0,
+      "title": "Violet Crown",
+      "line": "A violet crown of northern lights high in the sky, with stars showing through. Drawn in ASCII.",
+      "tags": "aurora ambient,night sky ambient,space ambient"
+    },
+    {
+      "scene": 7,
+      "variant": 0,
+      "palette": 0,
+      "title": "Valley Fog",
+      "line": "Ridges one behind the other, fog drifting through the valleys, a few village lights. Drawn in ASCII.",
+      "tags": "mountain ambient,fog ambient,calm ambient"
+    },
+    {
+      "scene": 10,
+      "variant": 2,
+      "palette": 0,
+      "title": "Dawn Shore",
+      "line": "Light rain at dawn: the sky opens above the shore and the sun breaks on the water in stripes. Drawn in ASCII.",
+      "tags": "dawn ambient,lake ambient,morning ambient"
+    },
+    {
+      "scene": 7,
+      "variant": 1,
+      "palette": 4,
+      "title": "Velvet Ridge",
+      "line": "Moonlit ridges under the stars, drawn in velvet-pink ASCII.",
+      "tags": "night ambient,mountain ambient,moon ambient"
+    },
+    {
+      "scene": 12,
+      "variant": 0,
+      "palette": 2,
+      "title": "Amber Curtain",
+      "line": "A curtain of amber light swaying over a snowy forest, drawn in ASCII.",
+      "tags": "aurora ambient,winter ambient,warm ambient"
+    }
+  ],
+  "short_next": 3,
+  "long": [
+    {
+      "scene": 12,
+      "variant": 2,
+      "palette": 0,
+      "title": "Fjord Light",
+      "line": "Northern lights between the walls of a fjord, mirrored in still water. Drawn in ASCII.",
+      "tags": "aurora ambient,fjord ambient,northern lights ambient"
+    },
+    {
+      "scene": 10,
+      "variant": 2,
+      "palette": 0,
+      "title": "Slow Dawn",
+      "line": "A lake at dawn under light rain, the sky slowly opening above the shore. Drawn in ASCII.",
+      "tags": "dawn ambient,rain ambient,lake ambient"
+    },
+    {
+      "scene": 12,
+      "variant": 1,
+      "palette": 4,
+      "title": "Night Crown",
+      "line": "A slow crown of light high in the night sky, stars showing through. Drawn in velvet ASCII.",
+      "tags": "aurora ambient,night ambient,sleep ambient"
+    },
+    {
+      "scene": 7,
+      "variant": 0,
+      "palette": 3,
+      "title": "Glacier Fog",
+      "line": "Ice-blue ridges and fog moving through the valleys. Drawn in ASCII.",
+      "tags": "mountain ambient,winter ambient,fog ambient"
+    },
+    {
+      "scene": 10,
+      "variant": 1,
+      "palette": 3,
+      "title": "Cold Storm",
+      "line": "Rain and wind over a cold lake, lightning in the clouds. Drawn in ASCII.",
+      "tags": "storm ambient,rain ambient,winter ambient"
+    }
+  ],
+  "long_next": 1,
+  "history": [
+    {
+      "date": "2026-12-13",
+      "session": 1,
+      "title": "Night Ridge",
+      "min": 20,
+      "id": "kWfVjKHTR-g"
+    },
+    {
+      "date": "2026-12-15",
+      "session": 2,
+      "title": "Lake Rain",
+      "min": 5,
+      "id": "9Ywin1YOUFY"
+    },
+    {
+      "date": "2026-12-18",
+      "session": 3,
+      "title": "Northern Curtain",
+      "min": 5,
+      "id": "s4e05uWexNw"
+    },
+    {
+      "date": "2026-12-19",
+      "session": 4,
+      "title": "Still Water",
+      "min": 5,
+      "id": "SY-PxNaJkfo"
+    },
+    {
+      "date": "2026-12-20",
+      "session": 5,
+      "title": "Fjord Light",
+      "min": 15,
+      "id": ""
+    }
+  ]
+}

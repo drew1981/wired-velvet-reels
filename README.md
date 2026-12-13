@@ -22,4 +22,7 @@ pubblicazione programmata su Instagram.
   `OUT.json` con il giro di accordi e i tempi.
 - `tools/srt.py OUT.json OUT.srt` crea i sottotitoli con l'accordo corrente (si accendono con CC su YouTube).
 - Audio in AAC: `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
-- `youtube/` contiene i video pubblicati sul canale, divisi in parti da 45 MB (`cat parte_* > video.mp4`).
+- `youtube/` contiene il primo video (Night Ridge), diviso in parti (`cat parte_* > video.mp4`).
+- `tools/youtube/`: programmazione settimanale (3 corti da 5 min mar/ven/sab + 1 lungo da 15 min dom, alle 15:00).
+  `week.py plan|meta|advance`, `batch.sh` (render + x264 + sottotitoli + miniatura), `rotation.json`, `UPLOAD.md` (caricamento in Studio).
+  Mai scrivere la tonalità ("C major") in titoli, descrizioni e miniature.
