@@ -12,7 +12,9 @@ mkdir dsNN && split -b 40M -d -a 2 /home/claude/ascii/out/SLUG.mp4 dsNN/v.mp4.p 
 git add -A && git -c user.name="drew1981" -c user.email="drew1981@users.noreply.github.com" commit -q -m "Caricamento temporaneo per YouTube (da cancellare)"
 git push -q origin upload-AAAA-MM-GG && git rev-parse HEAD   # SHA da usare negli URL raw
 ```
-Dopo aver programmato tutti i video: `git push origin --delete upload-AAAA-MM-GG`.
+Dopo aver programmato tutti i video il ramo va cancellato, ma dalla sessione di Claude GitHub rifiuta la cancellazione (HTTP 403):
+non riprovare e non forzare il push. Nel riepilogo ad Andrea metti il link https://github.com/drew1981/wired-velvet-reels/branches
+per cancellarlo lui con un clic (icona del cestino accanto a upload-AAAA-MM-GG).
 
 ## 2. Studio: apri il caricamento e passa il file
 Apri `https://studio.youtube.com/channel/UCHVkkgyhmiVdSd74mjgGa7w/videos/upload?d=ud`, poi con javascript_tool:
