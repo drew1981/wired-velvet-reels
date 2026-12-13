@@ -12,3 +12,14 @@ pubblicazione programmata su Instagram.
   `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
 - `tools/rotation.json` tiene la rotazione delle 17 scene (`next` = posizione in `order`). Le scene 11–17
   (Lago, Cassetta, Aurora, Faro, Treno, Fondale, Falò) sono arrivate con la versione 1.2 della web app.
+
+## YouTube (16:9, sessioni lunghe)
+
+- `tools/patch16.py` parte da `index.html` della web app Ambient ASCII e scrive `index16.html`: canvas 1920×1080
+  (griglia 128×45), firma in alto al centro, durate lunghe (10–30 min) e la scena Montagne adattata all'orizzontale.
+  Le altre scene sono ancora pensate per il verticale.
+- `tools/gen16.py OUT.mp4 --dur 1200 --scene 7 --variant 1 --palette 2 --no-chords` registra la sessione e scrive
+  `OUT.json` con il giro di accordi e i tempi.
+- `tools/srt.py OUT.json OUT.srt` crea i sottotitoli con l'accordo corrente (si accendono con CC su YouTube).
+- Audio in AAC: `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
+- `youtube/` contiene i video pubblicati sul canale, divisi in parti da 45 MB (`cat parte_* > video.mp4`).
