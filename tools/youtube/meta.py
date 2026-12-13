@@ -8,12 +8,12 @@ order=['Cmaj9','C6/9','Am9','Am11','Dm9','Em7','Fmaj9','Fmaj7♯11','G13sus4']
 used=[c for c in order if c in set(x['n'] for x in L['ch'])]
 words={'5':'Five','15':'Fifteen','20':'Twenty','10':'Ten'}[mins]
 t=f"Drift Session {num} · {title.upper()} — {mins} min hypnotic ambient (chords in CC)"
-d=f"""{title.upper()} — Drift Session {num}
+d=f"""CHORDS IN THE SUBTITLES — turn on captions (CC) to see each chord as it plays and play along. Leave them off and just drift.
+
+{title.upper()} — Drift Session {num}
 
 {words} minutes of slow, drifting chords. {scene}
 Warm pads, sparse Rhodes-like notes and a low bass underneath. Nothing rushes.
-
-Turn on captions (CC) to see the chord that is playing: play along with it, or switch them off and let it run.
 
 Tempo: {L['bpm']} BPM
 Chords: {' · '.join(used)}

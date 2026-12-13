@@ -1,11 +1,11 @@
+CHORDS IN THE SUBTITLES — turn on captions (CC) to see each chord as it plays and play along. Leave them off and just drift.
+
 NIGHT RIDGE — Drift Session 01
 
-Twenty minutes of slow chords in C major over a moonlit ridge, drawn in amber ASCII.
+Twenty minutes of slow, drifting chords. A moonlit mountain ridge, drawn in amber ASCII.
 Warm pads, sparse Rhodes-like notes and a low bass underneath. Nothing rushes.
 
-Turn on captions (CC) to see the chord that is playing: play along with it, or switch them off and let it run.
-
-Key: C major · 72 BPM
+Tempo: 72 BPM
 Chords: Cmaj9 · C6/9 · Am9 · Am11 · Dm9 · Em7 · Fmaj9 · Fmaj7♯11 · G13sus4
 
 Made for the time that's yours. Headphones on and drift.
