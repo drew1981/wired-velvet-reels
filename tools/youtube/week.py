@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Settimana YouTube di Wired // Velvet: 3 corti da 5 min (mar, ven, sab) + 1 lungo da 15 min (dom), alle 15:00.
 
-  week.py plan      -> scrive /home/claude/ascii/slate.txt e plan.json per la settimana che inizia dal prossimo martedì
+  week.py plan      -> (esce con SKIP e codice 3 se la settimana è già programmata) scrive /home/claude/ascii/slate.txt e plan.json per la settimana che inizia dal prossimo martedì
   week.py meta      -> crea OUT/SLUG.meta.json (titolo, descrizione, tag) per ogni video del piano
   week.py advance '{"SLUG":"VIDEO_ID",...}'  -> avanza i puntatori di rotation.json e aggiunge la cronologia
 """
@@ -23,6 +23,11 @@ def plan():
     while d.weekday() != 1:          # martedì
         d += datetime.timedelta(days=1)
     days = [d, d + datetime.timedelta(days=3), d + datetime.timedelta(days=4), d + datetime.timedelta(days=5)]
+    booked = {h['date'] for h in R['history']}
+    if any(x.isoformat() in booked for x in days):
+        print('SKIP: la settimana dal', d.isoformat(), 'è già programmata')
+        sys.exit(3)
+    WORK.mkdir(parents=True, exist_ok=True)
     items, num = [], R['next_session']
     for i in range(3):
         s = R['short'][(R['short_next'] + i) % len(R['short'])]
