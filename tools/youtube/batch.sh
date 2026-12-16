@@ -7,7 +7,9 @@ for line in "${LINES[@]}"; do
   [ -z "$slug" ] && continue
   echo "=== $slug $(date +%T)"
   if [ ! -s out/${slug}_raw.mp4 ]; then
-    APP_DIR=/home/claude/ascii python3 /home/claude/wired-velvet-reels/tools/gen16.py out/${slug}_raw.mp4 --dur $dur --scene $sc --variant $var --palette $pal --no-chords < /dev/null 2>&1 | grep -E 'pronto|non riuscita|timeout|^\{'
+    SND=$(python3 /home/claude/wired-velvet-reels/tools/sound.py next "yt-$slug")   # suono, tonalità e giro che cambiano a ogni video
+    echo "suono: $SND"
+    APP_DIR=/home/claude/ascii python3 /home/claude/wired-velvet-reels/tools/gen16.py out/${slug}_raw.mp4 --dur $dur --scene $sc --variant $var --palette $pal --no-chords $SND < /dev/null 2>&1 | grep -E 'pronto|non riuscita|timeout|^\{'
   fi
   nice -n 5 ffmpeg -nostdin -v error -y -i out/${slug}_raw.mp4 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -g 60 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/${slug}.mp4
   python3 /home/claude/wired-velvet-reels/tools/srt.py out/${slug}_raw.json out/${slug}.en.srt

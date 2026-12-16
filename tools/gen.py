@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Genera un reel con la web app Ambient ASCII in Chrome headless.
 
-Uso: gen.py OUT.mp4 [--dur 60] [--scene N|random] [--variant N] [--no-chords] [--no-sign]
+Uso: gen.py OUT.mp4 [--dur 60] [--scene N|random] [--variant N] [--no-chords] [--no-sign] [--key K --pad P --harm H]
+(--key/--pad/--harm richiedono index.html patchato con patchsound.py; vedi sound.py)
 """
 import argparse, asyncio, json, pathlib, time
 from playwright.async_api import async_playwright
@@ -35,7 +36,8 @@ async def main(a):
         logs = []
         page.on('console', lambda m: logs.append(m.text))
         page.on('pageerror', lambda e: logs.append('PAGEERROR ' + str(e)))
-        await page.goto((HERE / 'index.html').as_uri())
+        q = '' if a.key is None and a.pad is None and a.harm is None else f'?key={a.key or 0}&pad={a.pad or 0}&harm={a.harm or 0}'
+        await page.goto((HERE / 'index.html').as_uri() + q)
         await page.wait_for_timeout(2500)
         if a.scene == 'random':
             await page.click('#rand')
@@ -76,7 +78,8 @@ async def main(a):
         d = await dl.value
         await d.save_as(a.out)
         meta = {'file': a.out, 'scene': scene, 'variant': var, 'palette': pal, 'giro': giro, 'result': s,
-                'seam': await page.evaluate('window.__lastSeam'), 'seconds': round(time.time() - t0)}
+                'seam': await page.evaluate('window.__lastSeam'), 'sound': await page.evaluate('window.__WVinfo||null'),
+                'seconds': round(time.time() - t0)}
         print(json.dumps(meta, ensure_ascii=False))
         await b.close()
 
@@ -85,4 +88,5 @@ ap.add_argument('out'); ap.add_argument('--dur', type=int, default=60)
 ap.add_argument('--scene', default='random'); ap.add_argument('--variant', type=int)
 ap.add_argument('--palette', type=int); ap.add_argument('--alt', action='store_true')
 ap.add_argument('--no-chords', dest='chords', action='store_false'); ap.add_argument('--no-sign', dest='sign', action='store_false')
+ap.add_argument('--key', type=int); ap.add_argument('--pad', type=int); ap.add_argument('--harm', type=int)
 asyncio.run(main(ap.parse_args()))
