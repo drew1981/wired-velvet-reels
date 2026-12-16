@@ -1,7 +1,7 @@
 # wired-velvet-reels
 
 Reel di [@wired.velvet](https://www.instagram.com/wired.velvet/) generati con la web app Ambient ASCII
-(1080×1920, 60 s in loop, accordi di Do maggiore). I file in `reels/` servono a Buffer per la
+(1080×1920, 60 s in loop). Da dicembre 2026 suono, tonalità e giro di accordi cambiano a ogni video (vedi sotto). I file in `reels/` servono a Buffer per la
 pubblicazione programmata su Instagram.
 
 ## Generazione
@@ -12,6 +12,18 @@ pubblicazione programmata su Instagram.
   `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
 - `tools/rotation.json` tiene la rotazione delle 17 scene (`next` = posizione in `order`). Le scene 11–17
   (Lago, Cassetta, Aurora, Faro, Treno, Fondale, Falò) sono arrivate con la versione 1.2 della web app.
+
+## Suoni, tonalità e giri che cambiano
+
+- `tools/patchsound.py` (da lanciare nella cartella della web app, PRIMA di `patch16.py`) modifica la copia locale di
+  `index.html`: la pagina accetta `?key=K&pad=P&harm=H`. Senza parametri suona come l'originale.
+  - `key`: trasposizione in semitoni da Do (-5..6); gli accordi a schermo prendono il nome giusto.
+  - `pad`: 0 Velluto (originale), 1 Archi, 2 Juno, 3 Organo, 4 Nastro, 5 Profondo, 6 Velo; ogni pad ha il suo
+    strumento melodico (Rhodes, Rhodes morbido o piano felt). Niente campane né suoni acuti.
+  - `harm`: famiglie di accordi jazz: 0 Classico, 1 Dorico, 2 Lidio, 3 Prestito (iv, ♭VI, ♭VII), 4 Minore.
+- `tools/sound.py next ETICHETTA` stampa gli argomenti da passare a `gen.py`/`gen16.py` (`--key --pad --harm`) e avanza
+  la rotazione in `tools/sound.json` (cicli di 11 tonalità, 7 pad, 5 famiglie).
+- Mai scrivere la tonalità in caption, titoli o miniature.
 
 ## YouTube (16:9, sessioni lunghe)
 

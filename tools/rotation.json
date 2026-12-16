@@ -1,17 +1,105 @@
 {
-  "scene_names": ["Cimatica", "Marea", "Germoglio", "Orbita", "Pioggia", "Cielo", "Segnale", "Montagne", "Viaggio", "Fluido", "Lago", "Cassetta", "Aurora", "Faro", "Treno", "Fondale", "Falò"],
-  "order": [1, 5, 4, 7, 8, 9, 0, 10, 11, 12, 13, 14, 15, 16, 6, 2, 3],
+  "scene_names": [
+    "Cimatica",
+    "Marea",
+    "Germoglio",
+    "Orbita",
+    "Pioggia",
+    "Cielo",
+    "Segnale",
+    "Montagne",
+    "Viaggio",
+    "Fluido",
+    "Lago",
+    "Cassetta",
+    "Aurora",
+    "Faro",
+    "Treno",
+    "Fondale",
+    "Falò"
+  ],
+  "order": [
+    1,
+    5,
+    4,
+    7,
+    8,
+    9,
+    0,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    6,
+    2,
+    3
+  ],
   "next": 10,
   "history": [
-    {"date": "2026-11-29", "scene": "Montagne", "variant": "Nebbia"},
-    {"date": "2026-12-01", "scene": "Marea", "variant": "Tramonto"},
-    {"date": "2026-12-03", "scene": "Cielo", "variant": "Nebulosa"},
-    {"date": "2026-12-05", "scene": "Pioggia", "variant": "Città"},
-    {"date": "2026-12-08", "scene": "Viaggio", "variant": "Griglia"},
-    {"date": "2026-12-10", "scene": "Fluido", "variant": "Bolle"},
-    {"date": "2026-12-12", "scene": "Cimatica", "variant": "Lastra"},
-    {"date": "2026-12-15", "scene": "Lago", "variant": "Alba"},
-    {"date": "2026-12-17", "scene": "Cassetta", "variant": "Cassetta"},
-    {"date": "2026-12-19", "scene": "Aurora", "variant": "Verde"}
+    {
+      "date": "2026-11-29",
+      "scene": "Montagne",
+      "variant": "Nebbia"
+    },
+    {
+      "date": "2026-12-01",
+      "scene": "Marea",
+      "variant": "Tramonto"
+    },
+    {
+      "date": "2026-12-03",
+      "scene": "Cielo",
+      "variant": "Nebulosa"
+    },
+    {
+      "date": "2026-12-05",
+      "scene": "Pioggia",
+      "variant": "Città"
+    },
+    {
+      "date": "2026-12-08",
+      "scene": "Viaggio",
+      "variant": "Griglia"
+    },
+    {
+      "date": "2026-12-10",
+      "scene": "Fluido",
+      "variant": "Bolle"
+    },
+    {
+      "date": "2026-12-12",
+      "scene": "Cimatica",
+      "variant": "Lastra"
+    },
+    {
+      "date": "2026-12-15",
+      "scene": "Lago",
+      "variant": "Alba"
+    },
+    {
+      "date": "2026-12-17",
+      "scene": "Cassetta",
+      "variant": "Cassetta",
+      "sound": {
+        "key": "D dorian",
+        "pad": "Archi",
+        "harm": "Dorico"
+      },
+      "file": "wired-velvet_2026-12-17_Cassetta-Archi.mp4"
+    },
+    {
+      "date": "2026-12-19",
+      "scene": "Aurora",
+      "variant": "Verde",
+      "sound": {
+        "key": "A",
+        "pad": "Nastro",
+        "harm": "Prestito"
+      },
+      "file": "wired-velvet_2026-12-19_Aurora-Nastro.mp4"
+    }
   ]
 }
