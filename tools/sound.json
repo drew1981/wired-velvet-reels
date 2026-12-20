@@ -1,5 +1,5 @@
 {
- "i": 5,
+ "i": 9,
  "history": [
   {
    "i": 0,
@@ -40,6 +40,38 @@
    "key": 3,
    "pad": "Organo",
    "harm": "Classico"
+  },
+  {
+   "i": 5,
+   "date": "2026-12-20",
+   "tag": "yt-ds07-violet-crown",
+   "key": -4,
+   "pad": "Velo",
+   "harm": "Dorico"
+  },
+  {
+   "i": 6,
+   "date": "2026-12-20",
+   "tag": "yt-ds08-valley-fog",
+   "key": 1,
+   "pad": "Velluto",
+   "harm": "Prestito"
+  },
+  {
+   "i": 7,
+   "date": "2026-12-20",
+   "tag": "yt-ds09-dawn-shore",
+   "key": -1,
+   "pad": "Archi",
+   "harm": "Lidio"
+  },
+  {
+   "i": 8,
+   "date": "2026-12-20",
+   "tag": "yt-ds10-slow-dawn",
+   "key": 4,
+   "pad": "Nastro",
+   "harm": "Minore"
   }
  ]
 }

@@ -6,6 +6,8 @@ slug,num,title,mins,scene,extra=sys.argv[1:7]
 L=json.load(open(f'{OUT}/{slug}_raw.json'))
 order=['Cmaj9','C6/9','Am9','Am11','Dm9','Em7','Fmaj9','Fmaj7♯11','G13sus4']
 used=[c for c in order if c in set(x['n'] for x in L['ch'])]
+if len(used)<len(set(x['n'] for x in L['ch'])):   # suoni dal 16/12: tonalità e giri cambiano, accordi nell'ordine in cui compaiono
+    used=list(dict.fromkeys(x['n'] for x in L['ch']))
 words={'5':'Five','15':'Fifteen','20':'Twenty','10':'Ten'}[mins]
 t=f"Drift Session {num} · {title.upper()} — {mins} min hypnotic ambient (chords in CC)"
 d=f"""CHORDS IN THE SUBTITLES — turn on captions (CC) to see each chord as it plays and play along. Leave them off and just drift.
