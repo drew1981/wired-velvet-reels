@@ -1,6 +1,6 @@
 {
   "note": "Rotazione YouTube 16:9. Ogni settimana: 3 corti da 5 min (mar, ven, sab) e 1 lungo da 15 min (dom), alle 15:00 Europe/Rome. Scene adattate al 16:9: 7 Montagne, 10 Lago, 12 Aurora. Palette: 0 Naturale, 1 Fosforo, 2 Ambra, 3 Ghiaccio, 4 Velluto, 5 Bianco.",
-  "next_session": 7,
+  "next_session": 11,
   "short": [
     {
       "scene": 10,
@@ -75,7 +75,7 @@
       "tags": "aurora ambient,winter ambient,warm ambient"
     }
   ],
-  "short_next": 4,
+  "short_next": 7,
   "long": [
     {
       "scene": 12,
@@ -118,7 +118,7 @@
       "tags": "storm ambient,rain ambient,winter ambient"
     }
   ],
-  "long_next": 1,
+  "long_next": 2,
   "history": [
     {
       "date": "2026-12-13",
@@ -161,6 +161,34 @@
       "title": "Storm Shore",
       "min": 5,
       "id": "eBdyy9SlFmg"
+    },
+    {
+      "date": "2026-12-22",
+      "session": 7,
+      "title": "Violet Crown",
+      "min": 5,
+      "id": "GHEyniNRvKQ"
+    },
+    {
+      "date": "2026-12-25",
+      "session": 8,
+      "title": "Valley Fog",
+      "min": 5,
+      "id": "nXfWqdAfm6g"
+    },
+    {
+      "date": "2026-12-26",
+      "session": 9,
+      "title": "Dawn Shore",
+      "min": 5,
+      "id": "r3l9eVO2Aw4"
+    },
+    {
+      "date": "2026-12-27",
+      "session": 10,
+      "title": "Slow Dawn",
+      "min": 15,
+      "id": "c1OZNiPyV7Q"
     }
   ]
 }
