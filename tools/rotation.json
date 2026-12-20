@@ -37,7 +37,7 @@
     2,
     3
   ],
-  "next": 10,
+  "next": 13,
   "history": [
     {
       "date": "2026-11-29",
@@ -100,6 +100,39 @@
         "harm": "Prestito"
       },
       "file": "wired-velvet_2026-12-19_Aurora-Nastro.mp4"
+    },
+    {
+      "date": "2026-12-22",
+      "scene": "Faro",
+      "variant": "Notte",
+      "sound": {
+        "key": "F lydian",
+        "pad": "Juno",
+        "harm": "Lidio"
+      },
+      "file": "wired-velvet_2026-12-22_Faro-Notte.mp4"
+    },
+    {
+      "date": "2026-12-24",
+      "scene": "Treno",
+      "variant": "Città",
+      "sound": {
+        "key": "G minor",
+        "pad": "Profondo",
+        "harm": "Minore"
+      },
+      "file": "wired-velvet_2026-12-24_Treno-Citta.mp4"
+    },
+    {
+      "date": "2026-12-26",
+      "scene": "Fondale",
+      "variant": "Meduse",
+      "sound": {
+        "key": "E♭",
+        "pad": "Organo",
+        "harm": "Classico"
+      },
+      "file": "wired-velvet_2026-12-26_Fondale-Meduse.mp4"
     }
   ]
 }
