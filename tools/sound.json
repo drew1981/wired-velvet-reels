@@ -1,5 +1,5 @@
 {
- "i": 2,
+ "i": 5,
  "history": [
   {
    "i": 0,
@@ -16,6 +16,30 @@
    "key": -3,
    "pad": "Nastro",
    "harm": "Prestito"
+  },
+  {
+   "i": 2,
+   "date": "2026-12-20",
+   "tag": "reel-2026-12-22",
+   "key": 5,
+   "pad": "Juno",
+   "harm": "Lidio"
+  },
+  {
+   "i": 3,
+   "date": "2026-12-20",
+   "tag": "reel-2026-12-24",
+   "key": -2,
+   "pad": "Profondo",
+   "harm": "Minore"
+  },
+  {
+   "i": 4,
+   "date": "2026-12-20",
+   "tag": "reel-2026-12-26",
+   "key": 3,
+   "pad": "Organo",
+   "harm": "Classico"
   }
  ]
 }
