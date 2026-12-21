@@ -38,3 +38,5 @@ pubblicazione programmata su Instagram.
 - `tools/youtube/`: programmazione settimanale (3 corti da 5 min mar/ven/sab + 1 lungo da 15 min dom, alle 15:00).
   `week.py plan|meta|advance`, `batch.sh` (render + x264 + sottotitoli + miniatura), `rotation.json`, `UPLOAD.md` (caricamento in Studio).
   Mai scrivere la tonalità ("C major") in titoli, descrizioni e miniature.
+- `tools/youtube/shorts.py`: dal 21/12/2026 i reel di `reels/` escono anche come YouTube Shorts alle 18:00
+  (`plan DAL AL`, `add FILE ID`, cronologia in `shorts.json`). Procedura in `UPLOAD.md`, punto 7.
