@@ -44,3 +44,23 @@ cerca il file-input nascosto dei sottotitoli e usa file_upload con SLUG.en.srt. 
 "Avanti" fino a Visibilità. Espandi "Programmazione", apri il calendario e scegli il giorno,
 apri il campo orario e scegli l'opzione "15:00", fuso "(GMT+0100) Ora locale". Premi "Programma"
 e controlla la conferma "Video programmato … alle ore 15:00".
+
+## 6. Playlist delle sessioni lunghe
+Nei Dettagli, menu "Playlist": spunta "Drift Sessions · hypnotic ambient jam tracks (chords in CC)" (creata il 21/12/2026
+con le Drift Session 01–10). Aiuta la riproduzione automatica da una sessione all'altra, cioè le ore di visualizzazione.
+
+## 7. Shorts (dal 21/12/2026)
+I reel verticali da 60 s di Instagram (cartella `reels/`, li genera l'attività della domenica alle 11:23) escono anche
+come YouTube Shorts: è il canale di scoperta che su YouTube corrisponde ai Reels.
+- `python3 tools/youtube/shorts.py plan DAL AL` stampa titolo, descrizione e tag degli Shorts da caricare
+  (reel con data tra DAL e AL non ancora in `shorts.json`).
+- Il file non va diviso: è già su main, URL `https://raw.githubusercontent.com/drew1981/wired-velvet-reels/SHA/reels/FILE`
+  (SHA = commit di main). Stesso script del punto 2 ma con un solo `fetch` dell'URL intero; controlla lo sha256.
+- Titolo e descrizione con lo script del punto 3. "No, non è destinato ai bambini", "Mostra impostazioni avanzate",
+  "No" alla promozione a pagamento, "No, non è stata utilizzata l'AI", tag ("Elimina tutto" e poi i tag del plan).
+  Niente miniatura né sottotitoli. "Avanti" fino a Visibilità, programmazione alle 18:00 del giorno del reel,
+  fuso "(GMT+0100) Ora locale". La conferma mostra un link youtube.com/shorts/ID.
+- `python3 tools/youtube/shorts.py add FILE ID AAAA-MM-GGT18:00` per registrarlo, poi commit di `shorts.json`.
+- "Video correlato" (il link dallo Short a una sessione lunga) richiede la verifica una tantum del canale
+  ("Funzionalità avanzate"): finché Andrea non la fa, la pagina apre "Verifica una tantum necessaria". Premi "Annulla"
+  e non fare la verifica: la descrizione cita già la sessione lunga.
