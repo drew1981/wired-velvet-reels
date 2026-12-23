@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Genera un reel con la web app Ambient ASCII in Chrome headless.
 
-Uso: gen.py OUT.mp4 [--dur 60] [--scene N|random] [--variant N] [--no-chords] [--no-sign] [--key K --pad P --harm H]
-(--key/--pad/--harm richiedono index.html patchato con patchsound.py; vedi sound.py)
+Uso: gen.py OUT.mp4 [--dur 60] [--scene N|random] [--variant N] [--no-chords] [--no-sign] [--key K --pad P --harm H] [--air 0.7]
+(--key/--pad/--harm/--air richiedono index.html patchato con patchsound.py; vedi sound.py)
+--air è il volume dell'aria/rumore: 0.7 di serie, cioè -30% (chiesto da Andrea il 23/12/2026); 1 = originale.
 """
 import argparse, asyncio, json, pathlib, time
 from playwright.async_api import async_playwright
@@ -36,7 +37,9 @@ async def main(a):
         logs = []
         page.on('console', lambda m: logs.append(m.text))
         page.on('pageerror', lambda e: logs.append('PAGEERROR ' + str(e)))
-        q = '' if a.key is None and a.pad is None and a.harm is None else f'?key={a.key or 0}&pad={a.pad or 0}&harm={a.harm or 0}'
+        q = f'?air={a.air}'
+        if not (a.key is None and a.pad is None and a.harm is None):
+            q += f'&key={a.key or 0}&pad={a.pad or 0}&harm={a.harm or 0}'
         await page.goto((HERE / 'index.html').as_uri() + q)
         await page.wait_for_timeout(2500)
         if a.scene == 'random':
@@ -89,4 +92,5 @@ ap.add_argument('--scene', default='random'); ap.add_argument('--variant', type=
 ap.add_argument('--palette', type=int); ap.add_argument('--alt', action='store_true')
 ap.add_argument('--no-chords', dest='chords', action='store_false'); ap.add_argument('--no-sign', dest='sign', action='store_false')
 ap.add_argument('--key', type=int); ap.add_argument('--pad', type=int); ap.add_argument('--harm', type=int)
+ap.add_argument('--air', type=float, default=.7)
 asyncio.run(main(ap.parse_args()))

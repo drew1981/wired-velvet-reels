@@ -23,6 +23,8 @@ pubblicazione programmata su Instagram.
   - `pad`: 0 Velluto (originale), 1 Archi, 2 Juno, 3 Organo, 4 Nastro, 5 Profondo, 6 Velo; ogni pad ha il suo
     strumento melodico (Rhodes, Rhodes morbido o piano felt). Niente campane né suoni acuti.
   - `harm`: famiglie di accordi jazz: 0 Classico, 1 Dorico, 2 Lidio, 3 Prestito (iv, ♭VI, ♭VII), 4 Minore.
+  - `air`: volume dell'aria/rumore filtrato (1 = originale). Dal 23/12/2026 i reel escono a 0.7 (-30%): è il valore di
+    serie di `gen.py`, che scrive `air` nella riga finale "sound". I video YouTube 16:9 (`gen16.py`) restano a 1.
 - `tools/sound.py next ETICHETTA` stampa gli argomenti da passare a `gen.py`/`gen16.py` (`--key --pad --harm`) e avanza
   la rotazione in `tools/sound.json` (cicli di 11 tonalità, 7 pad, 5 famiglie).
 - Mai scrivere la tonalità in caption, titoli o miniature.

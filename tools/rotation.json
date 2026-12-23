@@ -119,7 +119,8 @@
       "sound": {
         "key": "E",
         "pad": "Velo",
-        "harm": "Prestito"
+        "harm": "Prestito",
+        "air": 0.7
       },
       "file": "wired-velvet_2026-12-23_Natale-Abete.mp4"
     },
@@ -130,7 +131,8 @@
       "sound": {
         "key": "G minor",
         "pad": "Profondo",
-        "harm": "Minore"
+        "harm": "Minore",
+        "air": 0.7
       },
       "file": "wired-velvet_2026-12-24_Treno-Citta.mp4"
     },
@@ -141,7 +143,8 @@
       "sound": {
         "key": "E♭",
         "pad": "Organo",
-        "harm": "Classico"
+        "harm": "Classico",
+        "air": 0.7
       },
       "file": "wired-velvet_2026-12-26_Fondale-Meduse.mp4"
     }

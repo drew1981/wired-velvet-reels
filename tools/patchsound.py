@@ -3,10 +3,11 @@
 
 Uso: cd APP_DIR && python3 patchsound.py      (modifica index.html sul posto; va lanciato PRIMA di patch16.py)
 
-La pagina patchata legge i parametri dall'indirizzo: index.html?key=K&pad=P&harm=H
+La pagina patchata legge i parametri dall'indirizzo: index.html?key=K&pad=P&harm=H&air=A
   key  = trasposizione in semitoni rispetto a Do (-5..6)
   pad  = suono del pad (0 Velluto, 1 Archi, 2 Juno, 3 Organo, 4 Nastro, 5 Profondo, 6 Velo); ogni pad ha il suo strumento melodico
   harm = famiglia di accordi (0 Classico, 1 Dorico, 2 Lidio, 3 Prestito, 4 Minore)
+  air  = volume dell'aria/rumore filtrato (1 = originale; i reel usano 0.7, vedi gen.py)
 Senza parametri la web app suona esattamente come l'originale (Do maggiore, pad Velluto, giro classico).
 Struttura, scene, visual, firma e accordi a schermo restano quelli dell'app.
 """
@@ -27,9 +28,10 @@ def rep(old, new):
 
 WV = r"""
 /* ---------- wired.velvet: suoni, tonalita' e giri che cambiano (tools/patchsound.py) ----------
-   index.html?key=-5..6&pad=0..6&harm=0..4 ; senza parametri la web app resta identica */
+   index.html?key=-5..6&pad=0..6&harm=0..4&air=0..1 ; senza parametri la web app resta identica */
 const WV=(()=>{const q=new URLSearchParams(location.search),n=k=>q.has(k)?(parseInt(q.get(k),10)||0):0;
-  return{on:q.has('key')||q.has('pad')||q.has('harm'),key:n('key'),pad:n('pad'),harm:n('harm')}})();
+  const a=parseFloat(q.get('air'));
+  return{air:a>=0&&a<=2?a:1,on:q.has('key')||q.has('pad')||q.has('harm'),key:n('key'),pad:n('pad'),harm:n('harm')}})();
 /* pad: [forma d'onda, detune in cent, livello, moltiplicatore di frequenza]; lead = strumento melodico */
 const WV_PADS=[
  {name:'Velluto',v:[['sawtooth',-6,.5,1],['sawtooth',7,.5,1],['triangle',0,.9,1]],lvl:.042,att:2.4,attK:.4,rel:1.3,cut:760,q:.6,lfo:300,lead:'rhodes'},
@@ -93,7 +95,7 @@ if(WV.on){const T=WV.key,sh=x=>(((x+T)%12)+12)%12;
   CHORDS.length=0;CHORDS.push(...list);for(const k of Object.keys(byName))delete byName[k];
   for(const c of list){byName[c.name]=c;byName['@'+c.src]=c}
   const ph=[];for(let i=0;i<8;i++)ph.push(wvLoop(4).map(c=>c.name));PHRASES.length=0;PHRASES.push(...ph)}
-window.__WVinfo={on:WV.on,key:wvName(WVH.tonic,WV.on?WV.key:0)+WVH.mode,pad:WVP.name,harm:WVH.name};
+window.__WVinfo={on:WV.on,key:wvName(WVH.tonic,WV.on?WV.key:0)+WVH.mode,pad:WVP.name,harm:WVH.name,air:WV.air};
 function wvPad(au,c,t,dur){const X=au.ctx,P=WVP,end=t+dur+P.rel*5+2;for(const m of c.pad){const fr=mtof(m),env=X.createGain();
   env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(P.lvl,t+Math.min(P.att,dur*P.attK));env.gain.setValueAtTime(P.lvl,t+dur);
   env.gain.setTargetAtTime(0,t+dur,P.rel);env.connect(au.padF);let wg=null;
@@ -117,5 +119,6 @@ rep("function padChord(au,c,t,dur){const X=au.ctx;", "function padChord(au,c,t,d
 rep("function rhodes(au,m,t,vel){const X=au.ctx,", "function rhodes(au,m,t,vel){if(WV.on&&WVP.lead!=='rhodes')return wvLead(au,m,t,vel);const X=au.ctx,")
 rep("const padF=f('lowpass',760,.6),lfo=ctx.createOscillator(),lfoG=g(300);",
     "const padF=f('lowpass',WVP.cut,WVP.q),lfo=ctx.createOscillator(),lfoG=g(WVP.lfo);")
+rep("function airTo(au,c,t,g){", "function airTo(au,c,t,g){g*=WV.air;")
 open('index.html', 'w', encoding='utf-8').write(s)
 print('sound ok')
