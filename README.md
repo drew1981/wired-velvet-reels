@@ -12,6 +12,8 @@ pubblicazione programmata su Instagram.
   `ffmpeg -i raw.mp4 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4`.
 - `tools/rotation.json` tiene la rotazione delle 17 scene (`next` = posizione in `order`). Le scene 11–17
   (Lago, Cassetta, Aurora, Faro, Treno, Fondale, Falò) sono arrivate con la versione 1.2 della web app.
+- `tools/patchxmas.py` (dopo `patchsound.py`) aggiunge alla copia locale la scena 18 "Natale": un abete innevato le cui luci
+  si accendono con le note. Si genera con `gen.py --scene 17`; resta fuori dalla rotazione.
 
 ## Suoni, tonalità e giri che cambiano
 

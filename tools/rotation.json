@@ -113,6 +113,17 @@
       "file": "wired-velvet_2026-12-22_Faro-Notte.mp4"
     },
     {
+      "date": "2026-12-23",
+      "scene": "Natale",
+      "variant": "Abete",
+      "sound": {
+        "key": "E",
+        "pad": "Velo",
+        "harm": "Prestito"
+      },
+      "file": "wired-velvet_2026-12-23_Natale-Abete.mp4"
+    },
+    {
       "date": "2026-12-24",
       "scene": "Treno",
       "variant": "Città",
