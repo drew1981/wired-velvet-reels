@@ -6,7 +6,7 @@ Uso: cd APP_DIR && python3 patchsound.py      (modifica index.html sul posto; va
 La pagina patchata legge i parametri dall'indirizzo: index.html?key=K&pad=P&harm=H&air=A
   key  = trasposizione in semitoni rispetto a Do (-5..6)
   pad  = suono del pad (0 Velluto, 1 Archi, 2 Juno, 3 Organo, 4 Nastro, 5 Profondo, 6 Velo); ogni pad ha il suo strumento melodico
-  harm = famiglia di accordi (0 Classico, 1 Dorico, 2 Lidio, 3 Prestito, 4 Minore)
+  harm = famiglia di accordi (0 Classico, 1 Dorico, 2 Lidio, 4 Minore; 3 = Classico)
   air  = volume dell'aria/rumore filtrato (1 = originale; i reel usano 0.7, vedi gen.py)
 Senza parametri la web app suona esattamente come l'originale (Do maggiore, pad Velluto, giro classico).
 Struttura, scene, visual, firma e accordi a schermo restano quelli dell'app.
@@ -65,13 +65,7 @@ const WV_H=[
    ['Am9',33,[48,55,59,64],[9,0,4,7,11],[9,11,0,2,4,7]],['Gmaj9',43,[50,54,57,59],[7,11,2,6,9],[7,9,11,2,4,6]]],
   next:{'Cmaj9♯11':['Em9','Am9','Gmaj9','Bm11'],'Em9':['Am9','Bm11','Cmaj9♯11','Gmaj9'],'Bm11':['Em9','Cmaj9♯11','Am9'],
    'Am9':['Bm11','Gmaj9','Em9'],'Gmaj9':['Cmaj9♯11','Em9','Am9']}},
- {name:'Prestito',tonic:'C',mode:'',sig:0,start:['Cmaj9'],end:'B♭13',ch:[
-   ['Cmaj9',36,[52,55,59,62],[0,4,7,11,2],[0,2,4,7,9,11]],['Am9',33,[48,55,59,64],[9,0,4,7,11],[9,11,0,4,7]],
-   ['Dm9',38,[53,57,60,64],[2,5,9,0,4],[2,4,5,9,0]],['Fm9',41,[51,56,60,67],[5,8,0,3,7],[5,7,8,10,0,3]],
-   ['A♭maj9',44,[51,55,58,60],[8,0,3,7,10],[8,10,0,3,7]],['B♭13',34,[50,56,60,67],[10,2,5,8,7,0],[10,0,2,5,7,8]],
-   ['G13sus4',43,[48,53,57,64],[7,0,5,9,4],[7,9,0,2,4,5]]],
-  next:{'Cmaj9':['Am9','Dm9','A♭maj9','Fm9'],'Am9':['Dm9','Fm9','G13sus4'],'Dm9':['G13sus4','Fm9','A♭maj9'],
-   'G13sus4':['Cmaj9','Am9'],'Fm9':['A♭maj9','Dm9','Cmaj9'],'A♭maj9':['Fm9','Dm9','G13sus4']}},
+ null,
  {name:'Minore',tonic:'A',mode:' minor',sig:0,start:['Am9'],end:'E7sus4',ch:[
    ['Am9',33,[48,55,59,64],[9,0,4,7,11],[9,11,0,4,7]],['Fmaj7',41,[52,57,60,64],[5,9,0,4],[5,7,9,0,4]],
    ['Dm9',38,[53,57,60,64],[2,5,9,0,4],[2,4,5,9,0]],['Em7',40,[50,55,59,64],[4,7,11,2],[4,7,9,11,2]],
@@ -79,7 +73,7 @@ const WV_H=[
    ['E7sus4',40,[50,57,59,64],[4,9,11,2],[4,9,11,2,7]]],
   next:{'Am9':['Fmaj7','Dm9','Cmaj9','Em7'],'Fmaj7':['G6','Em7','Dm9','Cmaj9'],'Dm9':['Em7','G6','Am9','Fmaj7'],
    'Em7':['Fmaj7','Am9','Dm9'],'Cmaj9':['G6','Fmaj7','Dm9'],'G6':['Am9','Em7','Fmaj7']}}];
-const WVH=WV_H[((WV.harm%WV_H.length)+WV_H.length)%WV_H.length];
+const WVH=WV_H[((WV.harm%WV_H.length)+WV_H.length)%WV_H.length]||WV_H[0];
 const WV_FL=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'],WV_SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],WV_L={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const wvFlatKey=[1,3,5,6,8,10].includes((((WVH.sig+WV.key)%12)+12)%12);
 function wvName(nm,T){return nm.replace(/([A-G])([♭♯]?)/g,(m,L,a)=>{const pc=(((WV_L[L]+(a==='♭'?-1:a==='♯'?1:0)+T)%12)+12)%12;
