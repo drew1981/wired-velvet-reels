@@ -16,7 +16,13 @@
     "Faro",
     "Treno",
     "Fondale",
-    "Falò"
+    "Falò",
+    "Giradischi",
+    "Lucciole",
+    "Stagno",
+    "Corridoio",
+    "Televisore",
+    "Tempo"
   ],
   "order": [
     1,
@@ -35,7 +41,13 @@
     16,
     6,
     2,
-    3
+    3,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
   ],
   "next": 16,
   "history": [
