@@ -37,7 +37,7 @@
     2,
     3
   ],
-  "next": 13,
+  "next": 16,
   "history": [
     {
       "date": "2026-11-29",
@@ -147,6 +147,42 @@
         "air": 0.7
       },
       "file": "wired-velvet_2026-12-26_Fondale-Meduse.mp4"
+    },
+    {
+      "date": "2026-12-29",
+      "scene": "Falò",
+      "variant": "Falò",
+      "sound": {
+        "key": "G",
+        "pad": "Juno",
+        "harm": "Classico",
+        "air": 0.7
+      },
+      "file": "wired-velvet_2026-12-29_Falo-Falo.mp4"
+    },
+    {
+      "date": "2026-12-31",
+      "scene": "Segnale",
+      "variant": "Onda",
+      "sound": {
+        "key": "C dorian",
+        "pad": "Profondo",
+        "harm": "Dorico",
+        "air": 0.7
+      },
+      "file": "wired-velvet_2026-12-31_Segnale-Onda.mp4"
+    },
+    {
+      "date": "2027-01-02",
+      "scene": "Germoglio",
+      "variant": "Prato",
+      "sound": {
+        "key": "D",
+        "pad": "Organo",
+        "harm": "Prestito",
+        "air": 0.7
+      },
+      "file": "wired-velvet_2027-01-02_Germoglio-Prato.mp4"
     }
   ]
 }
