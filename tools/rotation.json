@@ -49,7 +49,7 @@
   21,
   22
  ],
- "next": 16,
+ "next": 18,
  "history": [
   {
    "date": "2026-11-29",
@@ -197,6 +197,34 @@
     "tone": "Nastro"
    },
    "file": "wired-velvet_2027-01-02_Germoglio-Prato_jam.mp4"
+  },
+  {
+   "date": "2027-01-03",
+   "scene": "Orbita",
+   "variant": "Pianeta",
+   "sound": {
+    "key": "A dorian",
+    "pad": "Velo",
+    "harm": "Dorico",
+    "air": 0.4,
+    "jam": true,
+    "tone": "Soffio"
+   },
+   "file": "wired-velvet_2027-01-03_Orbita-Pianeta.mp4"
+  },
+  {
+   "date": "2027-01-04",
+   "scene": "Giradischi",
+   "variant": "Vinile",
+   "sound": {
+    "key": "F lydian",
+    "pad": "Velluto",
+    "harm": "Lidio",
+    "air": 0.4,
+    "jam": true,
+    "tone": "Rhodes"
+   },
+   "file": "wired-velvet_2027-01-04_Giradischi-Vinile.mp4"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "i": 12,
+ "i": 14,
  "history": [
   {
    "i": 0,
@@ -95,6 +95,22 @@
    "tag": "reel-2027-01-02",
    "key": 2,
    "pad": "Organo",
+   "harm": "Lidio"
+  },
+  {
+   "i": 12,
+   "date": "2027-01-02",
+   "tag": "reel-2027-01-03",
+   "key": -3,
+   "pad": "Velo",
+   "harm": "Dorico"
+  },
+  {
+   "i": 13,
+   "date": "2027-01-02",
+   "tag": "reel-2027-01-04",
+   "key": 5,
+   "pad": "Velluto",
    "harm": "Lidio"
   }
  ]
