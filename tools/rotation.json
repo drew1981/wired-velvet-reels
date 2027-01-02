@@ -192,9 +192,11 @@
     "key": "D",
     "pad": "Organo",
     "harm": "Lidio",
-    "air": 0.7
+    "air": 0.4,
+    "jam": true,
+    "tone": "Nastro"
    },
-   "file": "wired-velvet_2027-01-02_Germoglio-Prato.mp4"
+   "file": "wired-velvet_2027-01-02_Germoglio-Prato_jam.mp4"
   }
  ]
 }
