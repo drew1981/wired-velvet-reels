@@ -187,7 +187,7 @@
   {
    "date": "2027-01-02",
    "scene": "Germoglio",
-   "variant": "Prato",
+   "variant": "Albero",
    "sound": {
     "key": "D",
     "pad": "Organo",
@@ -196,7 +196,7 @@
     "jam": true,
     "tone": "Nastro"
    },
-   "file": "wired-velvet_2027-01-02_Germoglio-Prato_jam.mp4"
+   "file": "wired-velvet_2027-01-02_Germoglio-Albero.mp4"
   },
   {
    "date": "2027-01-03",
