@@ -8,6 +8,7 @@ La pagina patchata legge i parametri dall'indirizzo: index.html?key=K&pad=P&harm
   pad  = suono del pad (0 Velluto, 1 Archi, 2 Juno, 3 Organo, 4 Nastro, 5 Profondo, 6 Velo); ogni pad ha il suo strumento melodico
   harm = famiglia di accordi (0 Classico, 1 Dorico, 2 Lidio, 4 Minore; 3 = Classico)
   air  = volume dell'aria/rumore filtrato (1 = originale; i reel usano 0.7, vedi gen.py)
+  jam=1, tone=0..2
 Senza parametri la web app suona esattamente come l'originale (Do maggiore, pad Velluto, giro classico).
 Struttura, scene, visual, firma e accordi a schermo restano quelli dell'app.
 """
@@ -31,7 +32,7 @@ WV = r"""
    index.html?key=-5..6&pad=0..6&harm=0..4&air=0..1 ; senza parametri la web app resta identica */
 const WV=(()=>{const q=new URLSearchParams(location.search),n=k=>q.has(k)?(parseInt(q.get(k),10)||0):0;
   const a=parseFloat(q.get('air'));
-  return{air:a>=0&&a<=2?a:1,on:q.has('key')||q.has('pad')||q.has('harm'),key:n('key'),pad:n('pad'),harm:n('harm')}})();
+  return{air:a>=0&&a<=2?a:1,on:q.has('key')||q.has('pad')||q.has('harm'),key:n('key'),pad:n('pad'),harm:n('harm'),jam:q.get('jam')==='1',tone:n('tone')}})();
 /* pad: [forma d'onda, detune in cent, livello, moltiplicatore di frequenza]; lead = strumento melodico */
 const WV_PADS=[
  {name:'Velluto',v:[['sawtooth',-6,.5,1],['sawtooth',7,.5,1],['triangle',0,.9,1]],lvl:.042,att:2.4,attK:.4,rel:1.3,cut:760,q:.6,lfo:300,lead:'rhodes'},
@@ -89,13 +90,55 @@ if(WV.on){const T=WV.key,sh=x=>(((x+T)%12)+12)%12;
   CHORDS.length=0;CHORDS.push(...list);for(const k of Object.keys(byName))delete byName[k];
   for(const c of list){byName[c.name]=c;byName['@'+c.src]=c}
   const ph=[];for(let i=0;i<8;i++)ph.push(wvLoop(4).map(c=>c.name));PHRASES.length=0;PHRASES.push(...ph)}
-window.__WVinfo={on:WV.on,key:wvName(WVH.tonic,WV.on?WV.key:0)+WVH.mode,pad:WVP.name,harm:WVH.name,air:WV.air};
+window.__WVinfo={on:WV.on,key:wvName(WVH.tonic,WV.on?WV.key:0)+WVH.mode,pad:WVP.name,harm:WVH.name,air:WV.air,jam:WV.jam,tone:['Soffio','Rhodes','Nastro'][((WV.tone%3)+3)%3]};
 function wvPad(au,c,t,dur){const X=au.ctx,P=WVP,end=t+dur+P.rel*5+2;for(const m of c.pad){const fr=mtof(m),env=X.createGain();
   env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(P.lvl,t+Math.min(P.att,dur*P.attK));env.gain.setValueAtTime(P.lvl,t+dur);
   env.gain.setTargetAtTime(0,t+dur,P.rel);env.connect(au.padF);let wg=null;
   if(P.wow){const w=X.createOscillator();w.frequency.value=.3+(m%5)*.05;wg=X.createGain();wg.gain.value=P.wow;w.connect(wg);w.start(t);w.stop(end)}
   for(const[type,det,lv,mul]of P.v){const o=X.createOscillator(),og=X.createGain();o.type=type;o.frequency.value=fr*mul;o.detune.value=det;
     og.gain.value=lv;if(wg)wg.connect(o.detune);o.connect(og);og.connect(env);o.start(t);o.stop(end)}}}
+const WVJ={tone:((WV.tone%3)+3)%3,A:((WV.key+WV.pad+24)%2)?'eco':'glide',ST:[[3,.5],[5,.25],[4,1/3]][((WV.tone%3)+3)%3]};
+const wvClash=(m,pad)=>pad.some(p=>{const d=Math.abs(m-p);return d===1||d===13});
+function wvCand(c,nx){const r=[];for(let m=57;m<=72;m++){if(!c.tones.includes(m%12)||wvClash(m,c.pad))continue;
+  if(nx&&(!nx.safe.includes(m%12)||wvClash(m,nx.pad)))continue;r.push(m)}return r}
+function wvNear(C,x){let b=0;for(let i=1;i<C.length;i++)if(Math.abs(C[i]-x)<Math.abs(C[b]-x))b=i;return b}
+function wvJamLoop(n){const c=wvLoop(4),r=[];for(let i=0;i<n;i++)r.push(c[i%4]);return r}
+function wvPlan(S,c,nx,ci){const p=ci%8,st=STEP,out=[],tone=WVJ.tone;if(S.jm===undefined){S.jm=64;S.jd=1}
+  let C=wvCand(c,nx);if(C.length<2)C=wvCand(c,null);if(C.length<2)return out;
+  const glide=(s,dir)=>{const i=wvNear(C,S.jm),a=C[i],b=C[i+dir]!==undefined?C[i+dir]:C[i-dir];
+    out.push({s,off:0,v:.62,g:{m:a,to:b,gt:1.5*st,gd:.34,dur:3.2*st,tone}});S.jm=b;S.jd=b>a?1:-1};
+  const eco=(s,rev)=>{const i=wvNear(C,S.jm),j=C[i+2]!==undefined?i+2:i-2;if(C[j]===undefined)return;let a=C[i],b=C[j];if(rev)[a,b]=[b,a];
+    out.push({s,off:0,v:.6,g:{m:a,dur:.9*st,tone}});out.push({s:s+3,off:0,v:.5,g:{m:b,dur:1.4*st,tone}});S.jm=b};
+  if(p===1||p===5){const v=p===5;if(WVJ.A==='glide')glide(3,v?-S.jd:(S.jm<64?1:-1));else eco(4,v)}
+  else if(p===3&&nx){const A=wvCand(c,nx),N=wvCand(nx,null);if(A.length&&N.length){const a=A[wvNear(A,S.jm)];
+      const B=N.filter(m=>m!==a&&Math.abs(m-a)<=4);if(B.length){const b=B[wvNear(B,a)];
+        out.push({s:13,off:.5,v:.55,g:{m:a,to:b,gt:2.5*st-.38,gd:.38,dur:4*st,tone}});S.jm=b}}}
+  else if(p===6){const i=wvNear(C,S.jm+(S.jd>0?-2:2)),a=C[i],[k,sp]=WVJ.ST,dn=C[i-1]!==undefined?C[i-1]:C[i+1];
+    for(let j=0;j<k;j++){const x=9+j*sp;out.push({s:Math.floor(x),off:x-Math.floor(x),v:.58*[1,.78,.6,.46,.36][j],g:{m:a,dur:.08,tone}})}
+    const x=9+k*sp;out.push({s:Math.floor(x),off:x-Math.floor(x),v:.42,g:{m:a,to:dn,gt:.6*st,gd:.45,dur:1.8*st,tone}});S.jm=dn}
+  return out}
+function wvJamStep(S,t,o){const s=S.step;
+  if(s===0){if(S.pi>=S.phrase.length)newPhrase(S);const c=S.chord=S.phrase[S.pi++];S.next=S.pi<S.phrase.length?S.phrase[S.pi]:null;
+    if(!S.next&&S.fixed)S.next=S.fixed[0];S.ci=S.ci===undefined?0:S.ci+1;
+    o.pad(c,t,STEPS*STEP);o.bass(c.bass,t);o.air(c,t,rnd(.35,.6));o.ev({t,type:'chord',chord:c,next:S.next});o.ev({t,type:'bass'});
+    S.jq=wvPlan(S,c,S.next,S.ci)}
+  if(S.jq)for(const h of S.jq)if(h.s===s){const tt=t+h.off*STEP;o.rh(h.g,tt,h.v);o.ev({t:tt,type:'note',midi:h.g.m,vel:h.v})}
+  S.step=(s+1)%STEPS}
+function wvJamNote(au,g,t,v){const X=au.ctx,T=g.tone,fr=mtof(g.m),f2=g.to?mtof(g.to):fr,end=t+g.dur+7;
+  const env=X.createGain(),lp=X.createBiquadFilter(),pn=X.createStereoPanner();lp.type='lowpass';lp.frequency.value=[1500,1800,1300][T];
+  pn.pan.value=g.m%2?.3:-.3;env.connect(lp);lp.connect(pn);
+  for(const[dst,lv]of[[au.master,.42],[au.dl,.55],[au.rev,.8]]){const x=X.createGain();x.gain.value=lv;pn.connect(x);x.connect(dst)}
+  const lv=.2*v,atk=Math.min([.09,.012,.035][T],g.dur*.5);env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(lv,t+atk);
+  if(T===1)env.gain.setTargetAtTime(lv*.45,t+atk,.7);env.gain.setTargetAtTime(0,t+g.dur,g.dur<.2?.04:[.9,1.1,.8][T]);
+  const os=[],fq=(pr,m)=>{pr.setValueAtTime(fr*m,t);if(g.to){pr.setValueAtTime(fr*m,t+g.gt);pr.exponentialRampToValueAtTime(f2*m,t+g.gt+g.gd)}};
+  const mk=(type,det,gn)=>{const o=X.createOscillator(),og=X.createGain();o.type=type;o.detune.value=det;og.gain.value=gn;fq(o.frequency,1);
+    o.connect(og);og.connect(env);o.start(t);o.stop(end);os.push(o);return o};
+  if(T===0){mk('sine',0,1);mk('triangle',0,.22);const vb=X.createOscillator(),vg=X.createGain();vb.frequency.value=4.6;
+    vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(7,t+.5);vb.connect(vg);for(const o of os)vg.connect(o.detune);vb.start(t);vb.stop(end)}
+  else if(T===1){const c=mk('sine',0,1),mo=X.createOscillator(),mg=X.createGain();fq(mo.frequency,1);
+    mg.gain.setValueAtTime(fr*.9*v,t);mg.gain.setTargetAtTime(fr*.08,t+.005,.4);mo.connect(mg);mg.connect(c.frequency);mo.start(t);mo.stop(end)}
+  else{mk('triangle',-6,.8);mk('triangle',6,.8);const w=X.createOscillator(),wg=X.createGain();w.frequency.value=.6;wg.gain.value=10;
+    w.connect(wg);for(const o of os)wg.connect(o.detune);w.start(t);w.stop(end)}}
 function wvLead(au,m,t,vel){const X=au.ctx,fr=mtof(m),env=X.createGain();env.connect(au.rhF);
   if(WVP.lead==='soft'){const c=X.createOscillator(),mo=X.createOscillator(),mg=X.createGain();c.frequency.value=fr;mo.frequency.value=fr;
     mg.gain.setValueAtTime(fr*.6*vel,t);mg.gain.setTargetAtTime(fr*.05,t+.005,.5);mo.connect(mg);mg.connect(c.frequency);
@@ -108,11 +151,16 @@ function wvLead(au,m,t,vel){const X=au.ctx,fr=mtof(m),env=X.createGain();env.con
 
 rep(" ['Am9','Dm9','Fmaj9','G13sus4'],['Cmaj9','Dm9','Em7','Fmaj7♯11']];\n",
     " ['Am9','Dm9','Fmaj9','G13sus4'],['Cmaj9','Dm9','Em7','Fmaj7♯11']];\n" + WV)
-rep("function loopChords(n){const TON=", "function loopChords(n){if(WV.on)return wvLoop(n);const TON=")
+rep("function loopChords(n){const TON=", "function loopChords(n){if(WV.on)return WV.jam?wvJamLoop(n):wvLoop(n);const TON=")
 rep("function padChord(au,c,t,dur){const X=au.ctx;", "function padChord(au,c,t,dur){if(WV.on)return wvPad(au,c,t,dur);const X=au.ctx;")
-rep("function rhodes(au,m,t,vel){const X=au.ctx,", "function rhodes(au,m,t,vel){if(WV.on&&WVP.lead!=='rhodes')return wvLead(au,m,t,vel);const X=au.ctx,")
+rep("function rhodes(au,m,t,vel){const X=au.ctx,", "function rhodes(au,m,t,vel){if(typeof m==='object')return wvJamNote(au,m,t,vel);if(WV.on&&WVP.lead!=='rhodes')return wvLead(au,m,t,vel);const X=au.ctx,")
 rep("const padF=f('lowpass',760,.6),lfo=ctx.createOscillator(),lfoG=g(300);",
     "const padF=f('lowpass',WVP.cut,WVP.q),lfo=ctx.createOscillator(),lfoG=g(WVP.lfo);")
 rep("function airTo(au,c,t,g){", "function airTo(au,c,t,g){g*=WV.air;")
+rep("function stepAt(S,t,o){const s=S.step;", "function stepAt(S,t,o){const s=S.step;if(WV.jam&&WV.on)return wvJamStep(S,t,o);")
+rep("function buildLoop(D){const n=Math.max(2,Math.round(D/(STEPS*STEP))),", "function buildLoop(D){const n=WV.jam&&WV.on?Math.max(4,Math.round(D/(STEPS*STEP)/4)*4):Math.max(2,Math.round(D/(STEPS*STEP))),")
+rep("const fb=g(.36)", "const fb=g(WV.jam?.46:.36)")
+rep("return{ctx,master,padF,rhF,bLP,prevBass:null,aF,aG,revG,dl}}", "return{ctx,master,padF,rhF,bLP,prevBass:null,aF,aG,revG,dl,rev}}")
+rep("env.gain.setValueAtTime(0,t);env.gain.setTargetAtTime(.26,t+.01,.18);", "env.gain.setValueAtTime(0,t);env.gain.setTargetAtTime(WV.jam?.15:.26,t+.01,WV.jam?.6:.18);")
 open('index.html', 'w', encoding='utf-8').write(s)
 print('sound ok')
